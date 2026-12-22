@@ -191,6 +191,7 @@ The variables can be subsituted
 | MAJOR DESIGN           | Designing 15+ service methods. |
 | MEDIUM DESIGN          | Designing 10-14 service methods. |
 | MINOR DESIGN           | Designing <10 service methods. |
+| UI/UX                  | Designing what the user sees and how they move through it, such as wireframes, mockups, prototypes and user flows. |
 | BUSINESS               | Creating documentation that outlines your business processes / Standard Operating Procedures. |
 | MINOR BUSINESS         | Expansion work for an existing client outside the original scope (Farming – incremental value growth). |
 | MEDIUM BUSINESS        | Initiating and delivering a new business flow or opportunity within an existing client (Farming – strategic account growth). |
