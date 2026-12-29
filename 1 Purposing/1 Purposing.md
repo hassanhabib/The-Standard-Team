@@ -89,7 +89,11 @@ Project
         |     |     |-- Story        (only when there is more than one path)
         |     |           |-- Task
         |     |-- 4. Automation      (optional)
-        |-- Defect, Support or KTLO  (as needed)
+        |-- Feedback                 (as needed)
+        |     |-- Platforms          (one or more: API, web, mobile)
+        |     |     |-- Fix          (for the developer)
+        |     |-- Automation         (tests every platform that was fixed)
+        |-- KTLO                     (as needed)
               |-- Platforms          (one or more: API, web, mobile)
                     |-- Fix          (for the developer)
                     |-- Verification (for the tester)
@@ -102,7 +106,7 @@ Every item belongs to exactly one parent.
 | Project | The whole system, bounded by its overall purpose. | ABC Bakery |
 | Milestone | A group of features that together reach a meaningful goal for the business. | Employee Onboarding |
 | Feature | A capability we want to enable for the business, or for the developers in the Setup milestone. | Employee Invites |
-| Defect, Support, KTLO | Work on what is already built, in its own lane next to the features. | DEFECT: Invite Is Sent Twice |
+| Feedback, KTLO | Work on what is already built, in its own lane next to the features. | FEEDBACK: Invite Is Sent Twice |
 | Feature item | One of the five kinds of work under a feature: requirements, architecture, design UI/UX, a platform or automation. | MOBILE: Employee Invites |
 | Story | One path an actor can take through the feature on a platform. | STORY: Send Invite |
 | Task | One piece of Standard work, in one category. | `FOUNDATIONS: Add Invite` |
@@ -152,23 +156,31 @@ A task is where The Standard begins. Every task falls under one of the categorie
 
 Tasks are named the same way as pull requests: `[CATEGORY]: [Description Of Work]`, e.g. `BROKERS: Insert Invite`. Work that needs two categories is two tasks.
 
-### 1.2.6 Defects, Support And KTLO
-Not all work is a new feature. Work on what is already built has three lanes of its own, next to the features:
+### 1.2.6 Feedbacks And KTLO
+Not all work is a new feature. Work on what is already built has two lanes of its own, next to the features:
 
 | Lane | What it holds | Example |
 |------|---------------|---------|
-| DEFECT | Something we built does not behave the way its requirements say it should. | An employee receives the same invite twice. |
-| SUPPORT | A customer or a user needs the team's help with the system. | A manager invited an employee with the wrong email address. |
-| KTLO | Keep The Lights On. Routine work that keeps the system healthy and running, without changing what it does. | The certificate of the API is about to expire. |
+| FEEDBACK | What we learn from people using what we built, such as defects and small improvements. | An employee receives the same invite twice. |
+| KTLO | Keep The Lights On. The work we do to maintain the system, without changing what it does. | The keys of the API need to be rotated. |
 
-Each item is named after its lane: `[LANE]: [Description]`, e.g. `DEFECT: Invite Is Sent Twice`. It belongs to the milestone it will be delivered in.
+Each item is named after its lane: `[LANE]: [Description]`, e.g. `FEEDBACK: Invite Is Sent Twice`. It belongs to the milestone it will be delivered in.
 
-Just like a feature, each item targets one or more platforms, and each platform is its own item: `API: Invite Is Sent Twice`. Under every platform there are two tasks:
+Just like a feature, each item targets one or more platforms, and each platform is its own item: `API: Invite Is Sent Twice`. What goes under the item depends on its lane.
 
-- **Fix:** the developer makes the change, e.g. `MEDIUM FIX: Send Invite Once`.
-- **Verification:** the tester confirms that the change works on that platform, e.g. `VERIFICATION: Invite Is Sent Once`.
+**FEEDBACK** explains the problem, and has two kinds of work under it:
 
-The item is done when every platform it targets is both fixed and verified. Finishing the fix does not finish the item.
+- **Fix:** the developer's task, under the platform it belongs to, e.g. `MEDIUM FIX: Send Invite Once` under API.
+- **Automation:** one AUTOMATION item for the whole feedback, e.g. `AUTOMATION: Invite Is Sent Twice`. It targets every platform that was fixed, so the same problem does not come back on any of them.
+
+A FEEDBACK is done when every fix is done and its automation passes.
+
+**KTLO** has two tasks under every platform it targets:
+
+- **Fix:** the developer makes the change, e.g. `MINOR FIX: Replace API Keys`.
+- **Verification:** the tester confirms that the change works on that platform, e.g. `VERIFICATION: API Accepts Only New Keys`.
+
+A KTLO is done when every platform it targets is both fixed and verified.
 
 ### 1.2.7 Statuses
 Every task has one of four statuses:
@@ -243,19 +255,21 @@ After the feature is released, the other lanes in the same milestone could look 
 
 ```
 MILESTONE: Employee Onboarding
-  |-- DEFECT: Invite Is Sent Twice
+  |-- FEEDBACK: Invite Is Sent Twice
   |     |-- API: Invite Is Sent Twice
   |     |     |-- MEDIUM FIX: Send Invite Once
-  |     |     |-- VERIFICATION: Invite Is Sent Once
   |     |-- MOBILE: Invite Is Sent Twice
-  |           |-- MINOR FIX: Disable Send Button While Sending
-  |           |-- VERIFICATION: Send Button Is Disabled While Sending
-  |-- SUPPORT: Invite Sent To Wrong Email
-  |     |-- API: Invite Sent To Wrong Email
-  |           |-- MINOR FIX: Correct Invite Email
-  |           |-- VERIFICATION: Invite Reaches Correct Email
-  |-- KTLO: Renew API Certificate
-        |-- API: Renew API Certificate
-              |-- MINOR FIX: Replace Expiring Certificate
-              |-- VERIFICATION: API Serves New Certificate
+  |     |     |-- MINOR FIX: Disable Send Button While Sending
+  |     |-- AUTOMATION: Invite Is Sent Twice
+  |           |-- ACCEPTANCE: API Sends Invite Once
+  |           |-- ACCEPTANCE: Mobile Sends Invite Once
+  |-- FEEDBACK: Show When Invite Was Sent
+  |     |-- WEB: Show When Invite Was Sent
+  |     |     |-- MINOR FIX: Add Sent Date To Invite
+  |     |-- AUTOMATION: Show When Invite Was Sent
+  |           |-- ACCEPTANCE: Web Shows Sent Date
+  |-- KTLO: Rotate API Keys
+        |-- API: Rotate API Keys
+              |-- MINOR FIX: Replace API Keys
+              |-- VERIFICATION: API Accepts Only New Keys
 ```

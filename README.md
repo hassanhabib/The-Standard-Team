@@ -17,7 +17,7 @@ This is the engineering Standard for team culture, practices and code of conduct
         - [1.2.3 Under Every Feature](1%20Purposing/1%20Purposing.md#123-under-every-feature)
         - [1.2.4 Stories](1%20Purposing/1%20Purposing.md#124-stories)
         - [1.2.5 Tasks](1%20Purposing/1%20Purposing.md#125-tasks)
-        - [1.2.6 Defects, Support And KTLO](1%20Purposing/1%20Purposing.md#126-defects-support-and-ktlo)
+        - [1.2.6 Feedbacks And KTLO](1%20Purposing/1%20Purposing.md#126-feedbacks-and-ktlo)
         - [1.2.7 Statuses](1%20Purposing/1%20Purposing.md#127-statuses)
         - [1.2.8 Example](1%20Purposing/1%20Purposing.md#128-example)
 - 2 The Individual
