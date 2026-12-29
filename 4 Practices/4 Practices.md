@@ -437,7 +437,7 @@ Environment.SetEnvironmentVariable("MYSETTINGS:APIKEY", "<api-key-from-environme
 
 and for the `MySettings:OrganisationId` we will use the command line argument through a console window with administrative priviledges
 ```cs
-setx MYSETTINGS:APIKEY "<api-key-from-setx>"
+setx MYSETTINGS:ORGANISATIONID "<organisation-id-from-setx>"
 ```
 **NOTE**
 Visual Studio preloads the environment variables when it starts, and it caches them until the application is closed.  
