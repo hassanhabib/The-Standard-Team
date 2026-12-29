@@ -176,6 +176,10 @@ The variables can be subsituted
 | MINOR FIX              | A minor bug fix / change that do not significantly alter the overall functionality of the program. |
 | MEDIUM FIX             | A fix that has a moderate level of impact on the functionality or performance of a program or system. |
 | MAJOR FIX              | A major bug fix is a significant repair or correction made to a software program or system that addresses a critical or major issue. |
+| VERIFICATION           | When a tester confirms that a fix works on the platform it targets. |
+| MAJOR VERIFICATION     | |
+| MEDIUM VERIFICATION    | |
+| MINOR VERIFICATION     | |
 | DOCUMENTATION          | General documentation |
 | MINOR DOCUMENTATION    | Update to an existing documentation (typo, rewording, small fixes). |
 | MEDIUM DOCUMENTATION   | Adding a new section to existing documentation. |
@@ -191,6 +195,10 @@ The variables can be subsituted
 | MAJOR DESIGN           | Designing 15+ service methods. |
 | MEDIUM DESIGN          | Designing 10-14 service methods. |
 | MINOR DESIGN           | Designing <10 service methods. |
+| UI/UX                  | Designing what the user sees and how they move through it, such as wireframes, mockups, prototypes and user flows. |
+| MAJOR UI/UX            | |
+| MEDIUM UI/UX           | |
+| MINOR UI/UX            | |
 | BUSINESS               | Creating documentation that outlines your business processes / Standard Operating Procedures. |
 | MINOR BUSINESS         | Expansion work for an existing client outside the original scope (Farming – incremental value growth). |
 | MEDIUM BUSINESS        | Initiating and delivering a new business flow or opportunity within an existing client (Farming – strategic account growth). |
@@ -566,6 +574,10 @@ The following is a list of all types of contributions and the value for each:
 | MAJOR ACCEPTANCE           | 10           |
 | MEDIUM ACCEPTANCE          | 5            |
 | MINOR ACCEPTANCE           | 3            |
+| VERIFICATION               | 10           |
+| MAJOR VERIFICATION         | 10           |
+| MEDIUM VERIFICATION        | 5            |
+| MINOR VERIFICATION         | 3            |
 | INTEGRATION                | 15           |
 | MAJOR INTEGRATION          | 15           |
 | MEDIUM INTEGRATION         | 10           |
@@ -598,6 +610,10 @@ The following is a list of all types of contributions and the value for each:
 | MAJOR DESIGN               | 20           |
 | MEDIUM DESIGN              | 10           |
 | MINOR DESIGN               | 5            |
+| UI/UX                      | 20           |
+| MAJOR UI/UX                | 20           |
+| MEDIUM UI/UX               | 10           |
+| MINOR UI/UX                | 5            |
 | MAJOR FIX                  | 20           |
 | MEDIUM FIX                 | 10           |
 | MINOR FIX                  | 5            |

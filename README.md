@@ -10,6 +10,16 @@ This is the engineering Standard for team culture, practices and code of conduct
         - [1.0.1 Business Goals](1%20Purposing/1%20Purposing.md#101-business-goals)
         - [1.0.2 Future Considerations](1%20Purposing/1%20Purposing.md#102-future-considerations)
     - [1.1 Scenarios](1%20Purposing/1%20Purposing.md#11-scenarios)
+    - [1.2 Breakdown](1%20Purposing/1%20Purposing.md#12-breakdown)
+        - [1.2.0 Projects](1%20Purposing/1%20Purposing.md#120-projects)
+        - [1.2.1 Milestones](1%20Purposing/1%20Purposing.md#121-milestones)
+        - [1.2.2 Features](1%20Purposing/1%20Purposing.md#122-features)
+        - [1.2.3 Under Every Feature](1%20Purposing/1%20Purposing.md#123-under-every-feature)
+        - [1.2.4 Stories](1%20Purposing/1%20Purposing.md#124-stories)
+        - [1.2.5 Tasks](1%20Purposing/1%20Purposing.md#125-tasks)
+        - [1.2.6 Feedbacks And KTLO](1%20Purposing/1%20Purposing.md#126-feedbacks-and-ktlo)
+        - [1.2.7 Statuses](1%20Purposing/1%20Purposing.md#127-statuses)
+        - [1.2.8 Example](1%20Purposing/1%20Purposing.md#128-example)
 - 2 The Individual
 - 3 The Community
 - [4 Practices](4%20Practices/4%20Practices.md)

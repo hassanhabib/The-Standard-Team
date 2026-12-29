@@ -74,3 +74,202 @@ Here’s a bunch of other examples for reference:
 
 The overall theme here is generic overall results. The cooker wants to be able to view all the incoming pending orders. The manager wants to see all activities on the business. Nothing technical or specific to how this is going to be implemented.
 More details are welcomed at this level. Scenarios are written in face-to-face meetings with customers. They are raw requirements not yet broken down into features, stories or tasks.
+
+## 1.2 Breakdown
+Once the scenarios are clear, we break the project down until every piece of work is a task one engineer can pick up. Every project is broken down into the same levels:
+
+```
+Project
+  |-- Milestone                      (one or more per project)
+        |-- Feature                  (one or more per milestone)
+        |     |-- 0. Requirements
+        |     |-- 1. Architecture    (optional)
+        |     |-- 2. Design UI/UX    (optional)
+        |     |-- 3. Platforms       (one or more: API, web, mobile)
+        |     |     |-- Story        (only when there is more than one path)
+        |     |           |-- Task
+        |     |-- 4. Automation      (optional)
+        |-- Feedback                 (as needed)
+        |     |-- Platforms          (one or more: API, web, mobile)
+        |     |     |-- Fix          (for the developer)
+        |     |-- Automation         (tests every platform that was fixed)
+        |-- KTLO                     (as needed)
+              |-- Platforms          (one or more: API, web, mobile)
+                    |-- Fix          (for the developer)
+                    |-- Verification (for the tester)
+```
+
+Every item belongs to exactly one parent.
+
+| Level | What it is | Example |
+|-------|------------|---------|
+| Project | The whole system, bounded by its overall purpose. | ABC Bakery |
+| Milestone | A group of features that together reach a meaningful goal for the business. | Employee Onboarding |
+| Feature | A capability we want to enable for the business, or for the developers in the Setup milestone. | Employee Invites |
+| Feedback, KTLO | Work on what is already built, in its own lane next to the features. | FEEDBACK: Invite Is Sent Twice |
+| Feature item | One of the five kinds of work under a feature: requirements, architecture, design UI/UX, a platform or automation. | MOBILE: Employee Invites |
+| Story | One path an actor can take through the feature on a platform. | STORY: Send Invite |
+| Task | One piece of Standard work, in one category. | `FOUNDATIONS: Add Invite` |
+
+### 1.2.0 Projects
+A project is defined by its overall purpose: the nature of the business, its goals and its future considerations (see 1.0). Anything outside of that purpose is outside of the project.
+
+### 1.2.1 Milestones
+A milestone is named after the goal it reaches, not after a date or a technical layer. "Employee Onboarding" is a milestone. "Finish The Database" is not, because it means nothing to the business on its own.
+
+The one exception is the first milestone of every project, which is Setup. Its features are for the developers of the project rather than for its customers, such as "CI/CD" and "Trigger On PR". Setup holds the work that no business feature owns, such as INFRA, PROVISIONS and RELEASES tasks. Setup is broken down through the same levels as any other milestone.
+
+### 1.2.2 Features
+A feature names a capability, such as "Employee Invites". It is not a user story. A feature can hold several stories, and it can span several platforms.
+
+### 1.2.3 Under Every Feature
+Five kinds of items sit one level below the feature, in this order:
+
+| Order | Item | What it holds | Required |
+|-------|------|---------------|----------|
+| 0 | REQUIREMENTS | What the business needs from the feature, and the paths its actors take. | Yes |
+| 1 | ARCHITECTURE | How the feature is structured, and how its services and platforms work together. | Optional |
+| 2 | DESIGN UI/UX | What the user sees and how they move through it. | Optional |
+| 3 | Every platform | The implementation, with one item for each platform the feature needs, such as API, WEB or MOBILE. | At least one |
+| 4 | AUTOMATION | The automated tests that prove the feature works from end to end. | Optional |
+
+Each item carries the name of the feature: `[ITEM]: [Feature Name]`, e.g. `REQUIREMENTS: Employee Invites` or `MOBILE: Employee Invites`. There is no item called "Platforms": each platform is its own item.
+
+An optional item is left out when the feature doesn't need it. For instance, a feature that runs without a user interface has no DESIGN UI/UX.
+
+### 1.2.4 Stories
+A user story describes one path through the feature: an actor, an interaction and an outcome.
+
+<br/><b>GIVEN</b> a manager of ABC Bakery
+<br/><b>WHEN</b> I invite a new employee
+<br/><b>THEN</b> the employee should receive the invite
+
+Where the story lives depends on how many paths the feature has on a platform:
+
+- **One path:** the platform item is the story. Its tasks go directly under it.
+- **More than one path:** each path becomes its own story under the platform item, and the tasks go under the stories.
+
+This is decided for each platform on its own. The same feature can have stories on mobile and none on web.
+
+### 1.2.5 Tasks
+A task is where The Standard begins. Every task falls under one of the categories in the Category List (see 4.1.1.3), such as REQUIREMENTS, DESIGN, UI/UX, DATA, BROKERS, FOUNDATIONS, PROCESSINGS, ORCHESTRATIONS, CONTROLLERS, VIEWS, COMPONENTS and PAGES.
+
+Tasks are named the same way as pull requests: `[CATEGORY]: [Description Of Work]`, e.g. `BROKERS: Insert Invite`. Work that needs two categories is two tasks.
+
+### 1.2.6 Feedbacks And KTLO
+Not all work is a new feature. Work on what is already built has two lanes of its own, next to the features:
+
+| Lane | What it holds | Example |
+|------|---------------|---------|
+| FEEDBACK | What we learn from people using what we built, such as defects and small improvements. | An employee receives the same invite twice. |
+| KTLO | Keep The Lights On. The work we do to maintain the system, without changing what it does. | The keys of the API need to be rotated. |
+
+Each item is named after its lane: `[LANE]: [Description]`, e.g. `FEEDBACK: Invite Is Sent Twice`. It belongs to the milestone it will be delivered in.
+
+Just like a feature, each item targets one or more platforms, and each platform is its own item: `API: Invite Is Sent Twice`. What goes under the item depends on its lane.
+
+**FEEDBACK** explains the problem, and has two kinds of work under it:
+
+- **Fix:** the developer's task, under the platform it belongs to, e.g. `MEDIUM FIX: Send Invite Once` under API.
+- **Automation:** one AUTOMATION item for the whole feedback, e.g. `AUTOMATION: Invite Is Sent Twice`. It targets every platform that was fixed, so the same problem does not come back on any of them.
+
+A FEEDBACK is done when every fix is done and its automation passes.
+
+**KTLO** has two tasks under every platform it targets:
+
+- **Fix:** the developer makes the change, e.g. `MINOR FIX: Replace API Keys`.
+- **Verification:** the tester confirms that the change works on that platform, e.g. `VERIFICATION: API Accepts Only New Keys`.
+
+A KTLO is done when every platform it targets is both fixed and verified.
+
+### 1.2.7 Statuses
+Every task has one of four statuses:
+
+| Status | What it means |
+|--------|---------------|
+| TO DO | Nobody has started the task yet. |
+| IN PROGRESS | Someone is working on the task now. |
+| BLOCKED | The task has started, but it can't continue until something else is done. |
+| DONE | The work is complete and nothing is left to do on the task. |
+
+There is no "Ready For Testing" status, because testing does not wait for the implementation to start. Automation and verification tasks are built against the contract, which is what the team agreed goes in and what comes out. Once the tests are built, the task is BLOCKED until the implementation is DONE.
+
+Here is how a developer's task and a tester's task move side by side:
+
+| Step | `CONTROLLERS: POST Invite` | `ACCEPTANCE: Send And See Invite` |
+|------|----------------------------|-----------------------------------|
+| The contract is agreed | TO DO | TO DO |
+| Both tasks are being built | IN PROGRESS | IN PROGRESS |
+| The tests are built, the implementation is not | IN PROGRESS | BLOCKED |
+| The implementation is finished | DONE | IN PROGRESS |
+| The tests pass | DONE | DONE |
+
+### 1.2.8 Example
+In this feature, managers send invites from the web or from their phones, and employees see their invites on their phones. Mobile and API have two paths, so they have stories. Web has one path, so its tasks sit directly under it.
+
+```
+PROJECT: ABC Bakery
+  |-- MILESTONE: Setup
+  |     |-- FEATURE: CI/CD
+  |     |-- FEATURE: Trigger On PR
+  |-- MILESTONE: Employee Onboarding
+        |-- FEATURE: Employee Invites
+              |-- REQUIREMENTS: Employee Invites
+              |     |-- REQUIREMENTS: Send And See Invites
+              |-- ARCHITECTURE: Employee Invites
+              |     |-- DESIGN: Invite Services
+              |-- DESIGN UI/UX: Employee Invites
+              |     |-- UI/UX: Invite Screens
+              |-- API: Employee Invites
+              |     |-- STORY: Send Invite
+              |     |     |-- DATA: Add Invite Model
+              |     |     |-- BROKERS: Insert Invite
+              |     |     |-- FOUNDATIONS: Add Invite
+              |     |     |-- CONTROLLERS: POST Invite
+              |     |-- STORY: See Invite
+              |           |-- BROKERS: Select Invite By Id
+              |           |-- FOUNDATIONS: Retrieve Invite By Id
+              |           |-- CONTROLLERS: GET Invite By Id
+              |-- WEB: Employee Invites
+              |     |-- BROKERS: Post Invite
+              |     |-- FOUNDATIONS: Add Invite
+              |     |-- VIEWS: Add Invite View
+              |     |-- COMPONENTS: Invite Form
+              |     |-- PAGES: Invite Page
+              |-- MOBILE: Employee Invites
+              |     |-- STORY: Send Invite
+              |     |     |-- BROKERS: Post Invite
+              |     |     |-- FOUNDATIONS: Add Invite
+              |     |     |-- VIEWS: Add Invite View
+              |     |     |-- PAGES: Send Invite Page
+              |     |-- STORY: See Invite
+              |           |-- BROKERS: Get Invite By Id
+              |           |-- FOUNDATIONS: Retrieve Invite By Id
+              |           |-- VIEWS: Retrieve Invite View
+              |           |-- PAGES: See Invite Page
+              |-- AUTOMATION: Employee Invites
+                    |-- ACCEPTANCE: Send And See Invite
+```
+
+After the feature is released, the other lanes in the same milestone could look like this:
+
+```
+MILESTONE: Employee Onboarding
+  |-- FEEDBACK: Invite Is Sent Twice
+  |     |-- API: Invite Is Sent Twice
+  |     |     |-- MEDIUM FIX: Send Invite Once
+  |     |-- MOBILE: Invite Is Sent Twice
+  |     |     |-- MINOR FIX: Disable Send Button While Sending
+  |     |-- AUTOMATION: Invite Is Sent Twice
+  |           |-- ACCEPTANCE: API Sends Invite Once
+  |           |-- ACCEPTANCE: Mobile Sends Invite Once
+  |-- FEEDBACK: Show When Invite Was Sent
+  |     |-- WEB: Show When Invite Was Sent
+  |     |     |-- MINOR FIX: Add Sent Date To Invite
+  |     |-- AUTOMATION: Show When Invite Was Sent
+  |           |-- ACCEPTANCE: Web Shows Sent Date
+  |-- KTLO: Rotate API Keys
+        |-- API: Rotate API Keys
+              |-- MINOR FIX: Replace API Keys
+              |-- VERIFICATION: API Accepts Only New Keys
+```
