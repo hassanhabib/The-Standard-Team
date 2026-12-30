@@ -374,7 +374,7 @@ Lets look at some code samples to see how all this works.
 {
   "MySettings": {
     "ApiUrl": "https://api.somesite.com/",    
-    "ApiKey": "1ae4e397-ec3c-4ed7-8280-a17d0e2cbe78",
+    "ApiKey": "<api-key-from-appsettings>",
     "OrganisationId": "1bac6df0-cd68-4ce5-9c29-b2beb58201cd"
   },
   "Logging": {
@@ -432,12 +432,12 @@ For demonstration we will leave the value of `MySettings:ApiUrl` in appsettings.
 
 Next we will set the value of `MySettings:ApiKey` through this line of code
 ```cs
-Environment.SetEnvironmentVariable("MYSETTINGS:APIKEY", "3d4a1c55-fcd7-4b34-8536-99c8ae6ae33c");
+Environment.SetEnvironmentVariable("MYSETTINGS:APIKEY", "<api-key-from-environment-variable>");
 ```
 
 and for the `MySettings:OrganisationId` we will use the command line argument through a console window with administrative priviledges
 ```cs
-setx MYSETTINGS:APIKEY "b2440ae9-cad2-4d70-b138-4a807abe1bb7"
+setx MYSETTINGS:ORGANISATIONID "<organisation-id-from-setx>"
 ```
 **NOTE**
 Visual Studio preloads the environment variables when it starts, and it caches them until the application is closed.  

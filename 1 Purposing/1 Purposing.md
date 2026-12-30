@@ -161,7 +161,7 @@ Not all work is a new feature. Work on what is already built has two lanes of it
 
 | Lane | What it holds | Example |
 |------|---------------|---------|
-| FEEDBACK | What we learn from people using what we built, such as defects and small improvements. | An employee receives the same invite twice. |
+| FEEDBACK | What we learn from people using what we built, such as defects, small improvements and requests to correct something. | An employee receives the same invite twice. |
 | KTLO | Keep The Lights On. The work we do to maintain the system, without changing what it does. | The keys of the API need to be rotated. |
 
 Each item is named after its lane: `[LANE]: [Description]`, e.g. `FEEDBACK: Invite Is Sent Twice`. It belongs to the milestone it will be delivered in.
